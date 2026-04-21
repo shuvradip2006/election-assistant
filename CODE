@@ -1,1 +1,47 @@
+!pip install flask flask-ngrok
 
+from flask import Flask, render_template_string
+from flask_ngrok import run_with_ngrok
+
+# Initialize Flask app
+app = Flask(__name__)
+run_with_ngrok(app)
+
+# Election steps
+steps = {
+    "Registration": "Citizens must register to vote before the deadline."
+    "Campaigning": "Candidates campaign by sharing policies and engaging with voters.",
+    "Voting": "Voting occurs on Election Day or during early voting."
+    "Counting": "Votes are counted by officials; certification follows.",
+    "Certification": "Authorities certify results after verification.",
+    "Transition": "If a new candidate wins, power transitions before inauguration."
+}
+
+# HTML template
+template = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Election Assistant</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #2c3e50; }
+        .step { margin: 10px 0; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🗳️ Election Process Assistant</h1>
+    <h2>Timeline</h2>
+    {% for step, desc in steps.items() %}
+        <div class="step"><b>{{ step }}</b>: {{ desc }}</div>
+    {% endfor %}
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(template, steps=steps)
+
+# Run the app
+app.run()
